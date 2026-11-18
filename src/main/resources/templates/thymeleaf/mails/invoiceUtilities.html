@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/xhtml">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Invoice Periodic</title>
+        <title>Faktura za media</title>
     </head>
     <body>
-        <H1>Witam <span th:text="${invoice.customer.salutation}"></span></H1>
-        <p>W załączniku przesyłam fakturę za media</span></p>
-        <br>
+        <h1>Witam <span th:text="${salutation}">Szanowny Kliencie</span></h1>
+        <p>W załączniku przesyłam <span th:text="${document}">fakturę</span> za media.</p>
+        <br />
         <p>Dziękuje za pozostawanie moim klientem</p>
         <p>Karol Wilczyński</p>
         <p>tel. 507 036 484</p>
