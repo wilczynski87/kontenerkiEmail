@@ -8,5 +8,6 @@ enum class Path(val path: String) {
     PRINT_MAIL("mails/printInvoices"),
     REMAINDER_MAIL("mails/remainder"),
     ANNUAL_REVALUATION_MAIL("mails/annualRevaluation"),
+    SETTLEMENT_MAIL("mails/settlement"),
     FONT("templates/thymeleaf/fonts")
 }

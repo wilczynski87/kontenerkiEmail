@@ -31,6 +31,8 @@ Serwis Ktor do wysyłki faktur i rachunków e-mailem (Gmail API) dla systemu mag
 - `POST /sendMailWithAttachment/noVat` — rachunek bez VAT (kolejka)
 - `POST /sendMailWithAttachment/sendInvoiceAgain` — ponowna wysyłka
 - `POST /printInvoices` — zbiorczy PDF do druku (Gmail API)
+- `GET /preview/settlement/sample` — podgląd HTML maila z rozliczeniem na przykładzie (bez wysyłki)
+- `POST /preview/settlement` — podgląd HTML maila z rozliczeniem z JSON operacji (bez wysyłki)
 
 Po starcie serwis automatycznie uruchamia ten sam live probe co `/healthcheck/gmail` i loguje wynik.
 
