@@ -22,7 +22,7 @@ class SettlementComposerTest {
         assertEquals(BigDecimal("-4805.12"), mail.closingBalance)
         assertEquals("4 805,12", mail.amountDueLabel)
         assertEquals("grudniem", mail.monthLabel)
-        assertEquals("Witam Patryk,", mail.greeting)
+        assertEquals("Witam Panie Patryku,", mail.greeting)
         assertEquals(SettlementClosingKind.DUE, mail.closingKind)
         assertTrue(mail.closingText.contains("4 805,12"))
         assertTrue(mail.closingText.contains("łącznie z grudniem"))
@@ -56,8 +56,8 @@ class SettlementComposerTest {
 
     @Test
     fun `greeting prefers first name then company then fallback`() {
-        assertEquals("Witam Patryk,", settlementGreeting("Patryk", "O&O sp. z o.o."))
-        assertEquals("Witam O&O sp. z o.o.,", settlementGreeting("  ", "O&O sp. z o.o."))
+        assertEquals("Witam Panie Patryku,", settlementGreeting("Patryk", "O&O sp. z o.o."))
+        assertEquals("Witam, O&O sp. z o.o.,", settlementGreeting("  ", "O&O sp. z o.o."))
         assertEquals("Drogi Kliencie,", settlementGreeting(null, null))
         assertEquals("Drogi Kliencie,", settlementGreeting("", " "))
     }
@@ -132,5 +132,16 @@ class SettlementComposerTest {
         assertEquals(SettlementClosingKind.SETTLED, settled.closingKind)
         assertEquals("Z rozliczenia wynika, że nic nie zostaje do uregulowania.", settled.closingText)
         assertEquals("#333333", settled.rows.last().balanceColor)
+    }
+
+    @Test
+    fun `greeting uses Pan or Pani with vocative, company stays gender-neutral`() {
+        assertEquals("Witam Panie Patryku,", settlementGreeting("Patryk", "O&O sp. z o.o."))
+        assertEquals("Witam Pani Anno,", settlementGreeting("Anna", null))
+        assertEquals("Witam Panie Marcinie,", settlementGreeting("Marcin", null, salutation = "Panie Marcinie"))
+        assertEquals("Witam Pani Beatrycze,", settlementGreeting("Beatrycze", null, female = true))
+        assertEquals("Witam, O&O sp. z o.o.,", settlementGreeting(null, "O&O sp. z o.o."))
+        assertEquals("Drogi Kliencie,", settlementGreeting(null, null))
+        assertEquals("Drogi Kliencie,", settlementGreeting("  ", "  ", salutation = "Drogi Kliencie"))
     }
 }

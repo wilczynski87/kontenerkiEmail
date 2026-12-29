@@ -71,12 +71,34 @@ class MailService(
         retryWithBackoff { gmail.send(message) }
     }
 
+    suspend fun sendSettlement(html: String, recipient: String?): String {
+        val to = resolveSettlementRecipient(config.env, recipient)
+        val message = createHtmlEmail(
+            from = config.emailUser,
+            to = to,
+            subject = "Rozliczenie - magazynki przy Ostrowskiego 102",
+            htmlContent = html,
+        )
+        retryWithBackoff {
+            gmail.send(message)
+        }
+        return to
+    }
+
     private fun resolveRecipient(invoice: Invoice): String {
         return if (config.env == EnvEnum.DEV)
             "wilczynski87@gmail.com"
         else
             invoice.customer?.email?.trim()?.takeIf { it.isNotBlank() }
                 ?: error("Invalid email")
+    }
+}
+
+fun resolveSettlementRecipient(env: EnvEnum, recipient: String?): String {
+    return if (env == EnvEnum.DEV) {
+        "wilczynski87@gmail.com"
+    } else {
+        recipient?.trim()?.takeIf { it.isNotBlank() } ?: error("Invalid email")
     }
 }
 

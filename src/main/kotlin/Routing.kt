@@ -4,6 +4,7 @@ import com.kontenery.controller.healthRoutes
 import com.kontenery.controller.printInvoice
 import com.kontenery.controller.sendInvoice
 import com.kontenery.controller.settlementPreview
+import com.kontenery.controller.settlementSend
 import com.kontenery.data.invoice.Invoice
 import com.kontenery.service.GmailHealthService
 import com.kontenery.service.MailService
@@ -21,5 +22,6 @@ fun Application.configureRouting(
         sendInvoice(mailQueue)
         printInvoice(mailService)
         settlementPreview()
+        settlementSend(mailService)
     }
 }

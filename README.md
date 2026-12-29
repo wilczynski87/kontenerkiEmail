@@ -33,6 +33,7 @@ Serwis Ktor do wysyłki faktur i rachunków e-mailem (Gmail API) dla systemu mag
 - `POST /printInvoices` — zbiorczy PDF do druku (Gmail API)
 - `GET /preview/settlement/sample` — podgląd HTML maila z rozliczeniem na przykładzie (bez wysyłki)
 - `POST /preview/settlement` — podgląd HTML maila z rozliczeniem z JSON operacji (bez wysyłki)
+- `POST /send/settlement` — wysyłka maila z rozliczeniem; w `ENV=DEV` odbiorca idzie na adres testowy
 
 Po starcie serwis automatycznie uruchamia ten sam live probe co `/healthcheck/gmail` i loguje wynik.
 

@@ -8,7 +8,37 @@ data class SettlementPreviewRequest(
     val asOf: String? = null,
     val firstName: String? = null,
     val companyName: String? = null,
+    val salutation: String? = null,
+    val female: Boolean? = null,
     val operations: List<SettlementOperationDto> = emptyList(),
+)
+
+@Serializable
+data class SettlementSendRequest(
+    val recipient: String? = null,
+    val currentYear: Int? = null,
+    val asOf: String? = null,
+    val firstName: String? = null,
+    val companyName: String? = null,
+    val salutation: String? = null,
+    val female: Boolean? = null,
+    val operations: List<SettlementOperationDto> = emptyList(),
+) {
+    fun toPreviewRequest(): SettlementPreviewRequest = SettlementPreviewRequest(
+        currentYear = currentYear,
+        asOf = asOf,
+        firstName = firstName,
+        companyName = companyName,
+        salutation = salutation,
+        female = female,
+        operations = operations,
+    )
+}
+
+@Serializable
+data class SettlementSendResponse(
+    val sentAt: String,
+    val recipient: String,
 )
 
 @Serializable

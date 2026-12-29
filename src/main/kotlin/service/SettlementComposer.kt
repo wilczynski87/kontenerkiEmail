@@ -62,13 +62,64 @@ private val polishMonthsInstrumental = listOf(
     "grudniem",
 )
 
-fun settlementGreeting(firstName: String?, companyName: String?): String {
+private val maleFirstNamesEndingWithA = setOf(
+    "barnaba", "bonawentura", "jarema", "kuba", "kosma", "nikita", "sasza",
+)
+
+fun settlementGreeting(
+    firstName: String?,
+    companyName: String?,
+    salutation: String? = null,
+    female: Boolean? = null,
+): String {
     val name = firstName?.trim()?.takeIf { it.isNotEmpty() }
     val company = companyName?.trim()?.takeIf { it.isNotEmpty() }
+    val stored = politeStoredSalutation(salutation)
     return when {
-        name != null -> "Witam $name,"
-        company != null -> "Witam $company,"
+        stored != null -> "Witam $stored,"
+        name != null -> "Witam ${politePersonSalutation(name, female)},"
+        company != null -> "Witam, $company,"
         else -> "Drogi Kliencie,"
+    }
+}
+
+fun politeStoredSalutation(salutation: String?): String? {
+    val value = salutation?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val lower = value.lowercase()
+    if (lower == "drogi kliencie" || lower == "szanowny kliencie") return null
+    if (lower.startsWith("panie ") || lower.startsWith("pani ")) return value
+    return null
+}
+
+fun politePersonSalutation(firstName: String, female: Boolean? = null): String {
+    val isFemale = female ?: inferFemaleFromFirstName(firstName)
+    val vocative = polishFirstNameVocative(firstName, isFemale)
+    return if (isFemale) "Pani $vocative" else "Panie $vocative"
+}
+
+fun inferFemaleFromFirstName(firstName: String): Boolean {
+    val lower = firstName.trim().lowercase()
+    return lower.endsWith("a") && lower !in maleFirstNamesEndingWithA
+}
+
+fun polishFirstNameVocative(firstName: String, female: Boolean = inferFemaleFromFirstName(firstName)): String {
+    val name = firstName.trim()
+    if (name.isEmpty()) return name
+    val lower = name.lowercase()
+    if (female) {
+        return if (lower.endsWith("a")) name.dropLast(1) + "o" else name
+    }
+    return when {
+        lower.endsWith("ek") -> name.dropLast(2) + "ku"
+        lower.endsWith("eł") -> name.dropLast(2) + "le"
+        lower.endsWith("ał") -> name.dropLast(1) + "e"
+        lower.endsWith("sz") || lower.endsWith("cz") || lower.endsWith("rz") ||
+            lower.endsWith("ż") || lower.endsWith("c") || lower.endsWith("dz") -> name + "u"
+        lower.endsWith("k") || lower.endsWith("g") || lower.endsWith("ch") -> name + "u"
+        lower.endsWith("r") -> name.dropLast(1) + "rze"
+        lower.endsWith("ł") -> name.dropLast(1) + "le"
+        lower.endsWith("a") -> name.dropLast(1) + "o"
+        else -> name + "ie"
     }
 }
 
@@ -79,6 +130,8 @@ fun composeSettlement(
     companyName: String? = null,
     currentMonth: Int = LocalDate.now().monthNumber,
     asOf: LocalDate = LocalDate.now(),
+    salutation: String? = null,
+    female: Boolean? = null,
 ): SettlementMail {
     val sorted = operations.sortedWith(
         compareBy<SettlementOperation> { it.date }
@@ -149,7 +202,7 @@ fun composeSettlement(
     }
 
     return SettlementMail(
-        greeting = settlementGreeting(firstName, companyName),
+        greeting = settlementGreeting(firstName, companyName, salutation, female),
         amountDueLabel = amountDueLabel,
         monthLabel = monthLabel,
         closingBalance = scaledBalance,
@@ -172,6 +225,8 @@ fun composeSettlement(
         companyName = request.companyName,
         currentMonth = currentMonth,
         asOf = request.asOf?.let { LocalDate.parse(it) } ?: LocalDate.now(),
+        salutation = request.salutation,
+        female = request.female,
     )
 }
 

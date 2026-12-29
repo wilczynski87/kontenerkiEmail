@@ -17,7 +17,8 @@ class SettlementMailRenderTest {
     fun `rendered sample keeps the requested wording and absolute amount due`() {
         val html = DocumentService().renderSettlementMail(SettlementSample.mail())
 
-        assertTrue(html.contains("Witam Patryk,"))
+        assertTrue(html.contains("Witam Panie Patryku,"))
+        assertFalse(html.contains("Witam Patryk,"))
         assertFalse(html.contains("Witam O&amp;O"))
         assertFalse(html.contains("Drogi Kliencie,"))
         assertTrue(html.contains("Poniżej przesyłam tabelę z rozliczeniem."))
