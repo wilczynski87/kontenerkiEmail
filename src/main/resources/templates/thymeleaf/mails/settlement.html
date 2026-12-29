@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Rozliczenie</title>
+    </head>
+    <body>
+        <p th:text="${greeting}">Witam,</p>
+        <p>Poniżej przesyłam tabelę z rozliczeniem.</p>
+        <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Co</th>
+                    <th>Faktura</th>
+                    <th>Wpłata</th>
+                    <th>Saldo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="row : ${rows}">
+                    <td th:text="${row.dateLabel}">01.01.2026</td>
+                    <td th:text="${row.description}">faktura</td>
+                    <td th:text="${row.invoiceAmountLabel}" style="text-align: right;">0,00</td>
+                    <td th:text="${row.paymentAmountLabel}" style="text-align: right;">0,00</td>
+                    <td th:text="${row.balanceLabel}" th:style="'text-align: right; color: ' + ${row.balanceColor}">0,00</td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${closingKind == 'DUE'}" th:text="${closingText}">
+            Wynika z niej że mamy do uregulowania: 0,00 zł brutto
+        </p>
+        <p th:if="${closingKind == 'THANKS'}" th:text="${closingText}">Dziękuję, wpłaty przewyższają należności.</p>
+        <p th:if="${closingKind == 'SETTLED'}" th:text="${closingText}">Z rozliczenia wynika, że nic nie zostaje do uregulowania.</p>
+        <p>Pozdrawiam</p>
+    </body>
+</html>

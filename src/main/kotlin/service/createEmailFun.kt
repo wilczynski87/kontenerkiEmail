@@ -57,6 +57,25 @@ fun createEmail(
     }
 }
 
+fun createHtmlEmail(
+    from: String,
+    to: String,
+    subject: String,
+    htmlContent: String,
+): Message {
+    val session = Session.getInstance(Properties())
+    val mimeMessage = MimeMessage(session).apply {
+        setFrom(InternetAddress(from))
+        addRecipient(RecipientType.TO, InternetAddress(to))
+        setSubject(subject, "UTF-8")
+        setContent(htmlContent, "text/html; charset=UTF-8")
+    }
+    val buffer = ByteArrayOutputStream()
+    mimeMessage.writeTo(buffer)
+    val rawMessage = Base64.getUrlEncoder().encodeToString(buffer.toByteArray())
+    return Message().setRaw(rawMessage)
+}
+
 fun createEmailWithAttachment(
     from: String,
     to: String,
