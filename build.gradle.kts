@@ -30,6 +30,7 @@ dependencies {
     implementation(libs.ktor.server.config.yaml)
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)
+    testImplementation("io.mockk:mockk:1.14.7")
     implementation(libs.openpdf)
     implementation(libs.flying.saucer.pdf.openpdf)
     implementation(libs.java.mail)
