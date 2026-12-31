@@ -7,6 +7,7 @@ import com.kontenery.service.DocumentService
 import com.kontenery.service.GmailHealthService
 import com.kontenery.service.GmailRestService
 import com.kontenery.service.MailService
+import com.kontenery.service.PriceIncreaseMailComposer
 import com.kontenery.service.SendRequest
 import io.ktor.server.application.Application
 import io.ktor.server.application.ApplicationStarted
@@ -48,11 +49,12 @@ fun Application.module() {
         documentService,
         configApp
     )
+    val priceIncreaseComposer = PriceIncreaseMailComposer(configApp)
 
     val mailQueue: Channel<Invoice> = Channel(capacity = Channel.UNLIMITED)
 
     configureSerialization()
-    configureRouting(mailQueue, mailService, gmailHealth)
+    configureRouting(mailQueue, mailService, gmailHealth, priceIncreaseComposer)
     sendingMails(mailQueue, mailService)
 
     environment.monitor.subscribe(ApplicationStarted) {
