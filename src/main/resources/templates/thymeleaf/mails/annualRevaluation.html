@@ -1,10 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Podwyżka stawki netto</title>
 </head>
 <body>
-
+    <p th:text="${greeting}">Witam,</p>
+    <p>
+        zgodnie z umową informuję, że od 1 stycznia
+        <span th:text="${year}">2026</span> roku stawka netto za najem
+        zostaje podwyższona o <span th:text="${percent}">0</span>%.
+    </p>
+    <p>
+        Podwyżka wynika z prognozowanej inflacji.
+        Szczegóły: <a th:href="${inflationUrl}" th:text="${inflationUrl}">link</a>
+    </p>
+    <p th:if="${multipleContracts}">Umowy objęte zmianą:</p>
+    <p th:unless="${multipleContracts}">Umowa objęta zmianą:</p>
+    <ul>
+        <li th:each="contract : ${contracts}">
+            <span th:text="${contract.label}">Magazynek</span>:
+            stawka netto
+            <span th:text="${contract.oldNet}">0,00</span> zł
+            →
+            <span th:text="${contract.newNet}">0,00</span> zł
+        </li>
+    </ul>
+    <p>Dziękuję za pozostawanie moim klientem.</p>
+    <p>Karol Wilczyński</p>
+    <p>tel. 507 036 484</p>
 </body>
 </html>

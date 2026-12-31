@@ -1,10 +1,13 @@
 package com.kontenery.service
 
+import com.kontenery.data.PriceIncreaseMailRequest
+import com.kontenery.data.PriceIncreaseMailSendResponse
 import com.kontenery.data.invoice.Invoice
 import com.kontenery.library.utils.Path
 import com.kontenery.library.utils.now
 import com.kontenery.model.ConfigApp
 import com.kontenery.model.EnvEnum
+import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 
 class MailService(
@@ -12,6 +15,7 @@ class MailService(
     private val sendRequest: SendRequest,
     private val documentService: DocumentService,
     private val config: ConfigApp,
+    private val priceIncreaseComposer: PriceIncreaseMailComposer = PriceIncreaseMailComposer(config),
 ) {
     suspend fun sendInvoice(invoice: Invoice) {
 
@@ -69,6 +73,24 @@ class MailService(
         )
 
         retryWithBackoff { gmail.send(message) }
+    }
+
+    suspend fun sendPriceIncrease(request: PriceIncreaseMailRequest): PriceIncreaseMailSendResponse {
+        val preview = priceIncreaseComposer.preview(request)
+        val message = createHtmlEmail(
+            from = config.emailUser,
+            to = preview.recipient,
+            subject = preview.subject,
+            htmlContent = preview.html,
+        )
+        retryWithBackoff {
+            gmail.send(message)
+        }
+        return PriceIncreaseMailSendResponse(
+            sentAt = Clock.System.now().toString(),
+            recipient = preview.recipient,
+            greeting = preview.greeting,
+        )
     }
 
     private fun resolveRecipient(invoice: Invoice): String {
